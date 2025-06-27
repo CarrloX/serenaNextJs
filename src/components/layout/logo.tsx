@@ -1,11 +1,17 @@
 import Link from 'next/link';
-import { Leaf } from 'lucide-react';
+import Image from 'next/image';
 
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2 text-xl font-headline font-semibold">
-      <Leaf className="h-6 w-6 text-primary" />
-      <span>Serena</span>
+      <Image
+        src="/logo/logo.svg"
+        alt="Logo Serena"
+        width={32}
+        height={61}
+        style={{ width: 32, height: 'auto' }}
+      />
+      <span className="text-4xl" style={{ color: '#86728C' }}>Serena</span>
     </Link>
   );
 }
