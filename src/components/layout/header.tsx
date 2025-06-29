@@ -5,7 +5,7 @@ import { Navigation } from './navigation';
 import { CartIcon } from '@/components/cart/cart-icon';
 import { SearchBar } from '@/components/search/search-bar';
 
-export function Header() {
+export function Navbar() {
   return (
     <header className="sticky top-0 z-40 p-2 md:p-4">
       <div className="container mx-auto bg-background/90 backdrop-blur-sm rounded-xl border-2 shadow-lg" style={{ borderColor: '#CEAB44' }}>
