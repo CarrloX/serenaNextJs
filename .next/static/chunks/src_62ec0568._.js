@@ -2379,4 +2379,26 @@ function BannerCarousel() {
                             columnNumber: 13
                         }, this))
                 }, void 0, false, {
-                 
+                    fileName: "[project]/src/components/banner-carousel.tsx",
+                    lineNumber: 65,
+                    columnNumber: 9
+                }, this)
+            ]
+        }, void 0, true, {
+            fileName: "[project]/src/components/banner-carousel.tsx",
+            lineNumber: 39,
+            columnNumber: 7
+        }, this)
+    }, void 0, false);
+}
+_s(BannerCarousel, "389jb2a33XU4HyDrJcSdaBzRJeM=");
+_c = BannerCarousel;
+var _c;
+__turbopack_context__.k.register(_c, "BannerCarousel");
+if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
+    __turbopack_context__.k.registerExports(module, globalThis.$RefreshHelpers$);
+}
+}}),
+}]);
+
+//# sourceMappingURL=src_62ec0568._.js.map

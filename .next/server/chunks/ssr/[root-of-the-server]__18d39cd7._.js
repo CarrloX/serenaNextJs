@@ -2143,4 +2143,27 @@ function BannerCarousel() {
                             type: "button",
                             "aria-label": `Ver banner ${idx + 1}`,
                             onClick: ()=>handleDotClick(idx),
-                            className: `block w-4 h-4 rounded-full transition-colors duration-700 focus:outline-none focus:ring-2 focus:ring-primary/70 border border-white/
+                            className: `block w-4 h-4 rounded-full transition-colors duration-700 focus:outline-none focus:ring-2 focus:ring-primary/70 border border-white/30 cursor-pointer ${idx === current ? "bg-primary" : "bg-white/50 hover:bg-primary/60"}`
+                        }, idx, false, {
+                            fileName: "[project]/src/components/banner-carousel.tsx",
+                            lineNumber: 67,
+                            columnNumber: 13
+                        }, this))
+                }, void 0, false, {
+                    fileName: "[project]/src/components/banner-carousel.tsx",
+                    lineNumber: 65,
+                    columnNumber: 9
+                }, this)
+            ]
+        }, void 0, true, {
+            fileName: "[project]/src/components/banner-carousel.tsx",
+            lineNumber: 39,
+            columnNumber: 7
+        }, this)
+    }, void 0, false);
+}
+}}),
+
+};
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__18d39cd7._.js.map
