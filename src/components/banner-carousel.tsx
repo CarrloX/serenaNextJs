@@ -34,10 +34,26 @@ export function BannerCarousel() {
     setCurrent(idx);
   };
 
+  const swipeConfidenceThreshold = 10000;
+  const swipePower = (offset: number, velocity: number) => {
+    return Math.abs(offset) * velocity;
+  };
+
+  const handleSwipe = (newDirection: number) => {
+    setDirection(newDirection);
+    setCurrent((prev) => {
+      if (newDirection === 1) {
+        return (prev + 1) % images.length;
+      } else {
+        return (prev - 1 + images.length) % images.length;
+      }
+    });
+  };
+
   return (
     <>
       <div
-        className="relative w-full aspect-square max-w-full sm:max-w-md md:max-w-2xl lg:max-w-4xl xl:max-w-6xl mx-auto rounded-lg overflow-hidden shadow-lg bg-card banner-carousel-root"
+        className="relative w-full aspect-square max-w-full sm:max-w-xs md:max-w-md lg:max-w-lg xl:max-w-xl mx-auto rounded-lg overflow-hidden shadow-lg bg-card banner-carousel-root"
       >
         <AnimatePresence initial={false} custom={direction}>
           <motion.div
@@ -48,6 +64,17 @@ export function BannerCarousel() {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: direction > 0 ? '-100%' : '100%', opacity: 0 }}
             transition={{ x: { type: 'spring', stiffness: 300, damping: 30 }, opacity: { duration: 0.3 } }}
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            onDragEnd={(e, { offset, velocity }) => {
+              const swipe = swipePower(offset.x, velocity.x);
+              if (swipe < -swipeConfidenceThreshold) {
+                handleSwipe(1);
+              } else if (swipe > swipeConfidenceThreshold) {
+                handleSwipe(-1);
+              }
+            }}
+            style={{ touchAction: 'pan-y' }}
           >
             <Image
               src={images[current]}
@@ -69,8 +96,8 @@ export function BannerCarousel() {
               type="button"
               aria-label={`Ver banner ${idx + 1}`}
               onClick={() => handleDotClick(idx)}
-              className={`block w-4 h-4 rounded-full transition-colors duration-700 focus:outline-none focus:ring-2 focus:ring-primary/70 border border-white/30 cursor-pointer ${
-                idx === current ? "bg-primary" : "bg-white/50 hover:bg-primary/60"
+              className={`block w-4 h-4 rounded-full transition-colors duration-700 focus:outline-none focus:ring-2 focus:ring-primary/70 border-2 border-gray-800 shadow-md cursor-pointer ${
+                idx === current ? "bg-primary" : "bg-white/70 hover:bg-primary/60"
               }`}
             />
           ))}

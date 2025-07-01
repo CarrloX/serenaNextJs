@@ -9,6 +9,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { SheetHeader, SheetTitle, SheetFooter } from '@/components/ui/sheet';
 import { Separator } from '@/components/ui/separator';
 import { Minus, Plus, Trash2, ShoppingCart } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export function Cart() {
   const { cartItems, removeFromCart, updateQuantity, totalPrice, cartCount } = useCart();
@@ -24,8 +25,8 @@ export function Cart() {
           <ScrollArea className="flex-grow">
             <div className="p-6 space-y-6">
               {cartItems.map(item => (
-                <div key={item.id} className="flex items-start gap-4">
-                  <div className="relative h-24 w-24 rounded-md overflow-hidden flex-shrink-0">
+                <div key={item.id} className="flex items-start gap-4 py-2 border-b last:border-b-0">
+                  <div className="relative h-20 w-20 rounded-md overflow-hidden flex-shrink-0">
                     <Image
                       src={item.image}
                       alt={item.name}
@@ -34,49 +35,45 @@ export function Cart() {
                       className="object-cover"
                     />
                   </div>
-                  <div className="flex-grow">
-                    <Link href={`/products/${item.id}`} className="font-semibold hover:underline">
+                  <div className="flex-grow flex flex-col justify-between">
+                    <Link href={`/products/${item.id}`} className="font-semibold hover:underline text-base">
                       {item.name}
                     </Link>
                     <p className="text-muted-foreground text-sm">${item.price.toFixed(2)}</p>
                     <div className="flex items-center gap-2 mt-2">
-                      <Button
-                        variant="outline"
-                        size="icon"
-                        className="h-8 w-8"
+                      <motion.button
+                        aria-label="Disminuir cantidad"
+                        className="flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-lg w-9 h-9 transition disabled:opacity-50 disabled:cursor-not-allowed border border-gray-300"
                         onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                        disabled={item.quantity <= 1}
+                        whileHover={{ scale: 1.22 }}
+                        whileTap={{ scale: 0.85 }}
                       >
-                        <Minus className="h-4 w-4" />
-                      </Button>
-                      <Input
-                        type="number"
-                        className="h-8 w-14 text-center"
-                        value={item.quantity}
-                        onChange={(e) => {
-                           const quantity = parseInt(e.target.value, 10);
-                           if (!isNaN(quantity) && quantity >= 0) {
-                             updateQuantity(item.id, quantity);
-                           }
-                        }}
-                      />
-                      <Button
-                        variant="outline"
-                        size="icon"
-                        className="h-8 w-8"
+                        <Minus className="h-5 w-5" />
+                      </motion.button>
+                      <span className="w-10 text-center text-lg font-medium select-none">
+                        {item.quantity}
+                      </span>
+                      <motion.button
+                        aria-label="Aumentar cantidad"
+                        className="flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-lg w-9 h-9 transition border border-gray-300"
                         onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                        whileHover={{ scale: 1.22 }}
+                        whileTap={{ scale: 0.85 }}
                       >
-                        <Plus className="h-4 w-4" />
-                      </Button>
+                        <Plus className="h-5 w-5" />
+                      </motion.button>
+                      <motion.button
+                        aria-label="Eliminar producto"
+                        className="ml-4 flex items-center justify-center rounded-full bg-red-100 hover:bg-red-200 text-destructive w-9 h-9 transition border border-red-300"
+                        onClick={() => removeFromCart(item.id)}
+                        whileHover={{ scale: 1.22 }}
+                        whileTap={{ scale: 0.85 }}
+                      >
+                        <Trash2 className="h-5 w-5" />
+                      </motion.button>
                     </div>
                   </div>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="text-muted-foreground hover:text-destructive"
-                    onClick={() => removeFromCart(item.id)}
-                  >
-                    <Trash2 className="h-5 w-5" />
-                  </Button>
                 </div>
               ))}
             </div>
@@ -88,7 +85,20 @@ export function Cart() {
                     <span>${totalPrice.toFixed(2)}</span>
                 </div>
                 <p className="text-sm text-muted-foreground">Envío e impuestos calculados al finalizar la compra.</p>
-                <Button size="lg" className="w-full">Proceder al Pago</Button>
+                <motion.button
+                  className="w-full h-11 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 px-8 py-2"
+                  onClick={() => {
+                    const numeroWhatsapp = '573001234567'; // Cambia por el número deseado
+                    const productos = cartItems.map(item => `• ${item.name} x${item.quantity}`).join('%0A');
+                    const mensaje = `¡Hola! Me gustaría realizar el siguiente pedido:%0A${productos}`;
+                    const url = `https://wa.me/${573116772510}?text=${mensaje}`;
+                    window.open(url, '_blank');
+                  }}
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  Proceder al Pago
+                </motion.button>
             </div>
           </SheetFooter>
         </>

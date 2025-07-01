@@ -1183,6 +1183,13 @@ function Cart() {
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
                                     size: "lg",
                                     className: "w-full",
+                                    onClick: ()=>{
+                                        const numeroWhatsapp = '573001234567'; // Cambia por el número deseado
+                                        const productos = cartItems.map((item)=>`• ${item.name} x${item.quantity}`).join('%0A');
+                                        const mensaje = `¡Hola! Me gustaría realizar el siguiente pedido:%0A${productos}`;
+                                        const url = `https://wa.me/${573116772510}?text=${mensaje}`;
+                                        window.open(url, '_blank');
+                                    },
                                     children: "Proceder al Pago"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/cart/cart.tsx",
@@ -1208,7 +1215,7 @@ function Cart() {
                         className: "h-20 w-20 text-muted-foreground/50"
                     }, void 0, false, {
                         fileName: "[project]/src/components/cart/cart.tsx",
-                        lineNumber: 97,
+                        lineNumber: 109,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -1216,7 +1223,7 @@ function Cart() {
                         children: "Tu carrito está vacío"
                     }, void 0, false, {
                         fileName: "[project]/src/components/cart/cart.tsx",
-                        lineNumber: 98,
+                        lineNumber: 110,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1224,7 +1231,7 @@ function Cart() {
                         children: "Añade algunos productos para empezar."
                     }, void 0, false, {
                         fileName: "[project]/src/components/cart/cart.tsx",
-                        lineNumber: 99,
+                        lineNumber: 111,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -1235,18 +1242,18 @@ function Cart() {
                             children: "Continuar Comprando"
                         }, void 0, false, {
                             fileName: "[project]/src/components/cart/cart.tsx",
-                            lineNumber: 101,
+                            lineNumber: 113,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/cart/cart.tsx",
-                        lineNumber: 100,
+                        lineNumber: 112,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/cart/cart.tsx",
-                lineNumber: 96,
+                lineNumber: 108,
                 columnNumber: 9
             }, this)
         ]
@@ -2073,9 +2080,23 @@ function BannerCarousel() {
         setDirection(idx > current ? 1 : -1);
         setCurrent(idx);
     };
+    const swipeConfidenceThreshold = 10000;
+    const swipePower = (offset, velocity)=>{
+        return Math.abs(offset) * velocity;
+    };
+    const handleSwipe = (newDirection)=>{
+        setDirection(newDirection);
+        setCurrent((prev)=>{
+            if (newDirection === 1) {
+                return (prev + 1) % images.length;
+            } else {
+                return (prev - 1 + images.length) % images.length;
+            }
+        });
+    };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "relative w-full aspect-square max-w-full sm:max-w-md md:max-w-2xl lg:max-w-4xl xl:max-w-6xl mx-auto rounded-lg overflow-hidden shadow-lg bg-card banner-carousel-root",
+            className: "relative w-full aspect-square max-w-full sm:max-w-xs md:max-w-md lg:max-w-lg xl:max-w-xl mx-auto rounded-lg overflow-hidden shadow-lg bg-card banner-carousel-root",
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["AnimatePresence"], {
                     initial: false,
@@ -2105,6 +2126,22 @@ function BannerCarousel() {
                                 duration: 0.3
                             }
                         },
+                        drag: "x",
+                        dragConstraints: {
+                            left: 0,
+                            right: 0
+                        },
+                        onDragEnd: (e, { offset, velocity })=>{
+                            const swipe = swipePower(offset.x, velocity.x);
+                            if (swipe < -swipeConfidenceThreshold) {
+                                handleSwipe(1);
+                            } else if (swipe > swipeConfidenceThreshold) {
+                                handleSwipe(-1);
+                            }
+                        },
+                        style: {
+                            touchAction: 'pan-y'
+                        },
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
                             src: images[current],
                             alt: captions[current],
@@ -2116,17 +2153,17 @@ function BannerCarousel() {
                             priority: true
                         }, void 0, false, {
                             fileName: "[project]/src/components/banner-carousel.tsx",
-                            lineNumber: 52,
+                            lineNumber: 79,
                             columnNumber: 13
                         }, this)
                     }, current, false, {
                         fileName: "[project]/src/components/banner-carousel.tsx",
-                        lineNumber: 43,
+                        lineNumber: 59,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/components/banner-carousel.tsx",
-                    lineNumber: 42,
+                    lineNumber: 58,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2134,7 +2171,7 @@ function BannerCarousel() {
                     children: captions[current]
                 }, void 0, false, {
                     fileName: "[project]/src/components/banner-carousel.tsx",
-                    lineNumber: 62,
+                    lineNumber: 89,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2143,21 +2180,21 @@ function BannerCarousel() {
                             type: "button",
                             "aria-label": `Ver banner ${idx + 1}`,
                             onClick: ()=>handleDotClick(idx),
-                            className: `block w-4 h-4 rounded-full transition-colors duration-700 focus:outline-none focus:ring-2 focus:ring-primary/70 border border-white/30 cursor-pointer ${idx === current ? "bg-primary" : "bg-white/50 hover:bg-primary/60"}`
+                            className: `block w-4 h-4 rounded-full transition-colors duration-700 focus:outline-none focus:ring-2 focus:ring-primary/70 border-2 border-gray-800 shadow-md cursor-pointer ${idx === current ? "bg-primary" : "bg-white/70 hover:bg-primary/60"}`
                         }, idx, false, {
                             fileName: "[project]/src/components/banner-carousel.tsx",
-                            lineNumber: 67,
+                            lineNumber: 94,
                             columnNumber: 13
                         }, this))
                 }, void 0, false, {
                     fileName: "[project]/src/components/banner-carousel.tsx",
-                    lineNumber: 65,
+                    lineNumber: 92,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/banner-carousel.tsx",
-            lineNumber: 39,
+            lineNumber: 55,
             columnNumber: 7
         }, this)
     }, void 0, false);
