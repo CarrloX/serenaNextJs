@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import styles from "./banner-carousel.module.css";
@@ -50,6 +51,7 @@ export function BannerCarousel() {
     });
   };
 
+  const router = useRouter();
   return (
     <>
       <div
@@ -58,7 +60,7 @@ export function BannerCarousel() {
         <AnimatePresence initial={false} custom={direction}>
           <motion.div
             key={current}
-            className="absolute inset-0"
+            className="absolute inset-0 cursor-pointer"
             custom={direction}
             initial={{ x: direction > 0 ? '100%' : '-100%', opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
@@ -75,13 +77,17 @@ export function BannerCarousel() {
               }
             }}
             style={{ touchAction: 'pan-y' }}
+            onClick={() => {
+              console.log('Click en el carrusel, navegando a /kit-builder');
+              router.replace('/kit-builder');
+            }}
           >
             <Image
               src={images[current]}
               alt={captions[current]}
               fill
               style={{ objectFit: "cover" }}
-              sizes="100vw"
+              sizes="(max-width: 640px) 100vw, (max-width: 768px) 24rem, (max-width: 1024px) 28rem, (max-width: 1280px) 32rem, 36rem"
               priority
             />
           </motion.div>

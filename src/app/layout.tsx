@@ -7,9 +7,7 @@ import { CartProvider } from '@/hooks/use-cart';
 import { TransitionProvider } from '@/components/layout/transition-provider';
 import { ProductCard } from '@/components/product/product-card';
 import { products } from '@/lib/products';
-import { AiRecommendations } from '@/components/ai/ai-recommendations';
-import { InformativeCard } from '@/components/informative-card';
-import { BannerCarousel } from '@/components/banner-carousel';
+import ClientContent from '@/components/client-content';
 
 export const metadata: Metadata = {
   title: 'Serena',
@@ -22,6 +20,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const featuredProducts = products.slice(0, 4);
+  const pathname = typeof window === 'undefined' ? '' : require('next/navigation').usePathname?.() || '';
+  // Para evitar problemas de hydration, movemos la lógica a un componente client-side
   return (
     <html lang="es" className="light">
       <head>
@@ -35,19 +35,7 @@ export default function RootLayout({
             <Navbar />
             <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
               <TransitionProvider>
-                <div className="space-y-16">
-                  <BannerCarousel />
-                  <InformativeCard />
-                  <section>
-                    <h2 className="text-3xl font-headline font-bold text-center mb-8">Productos Destacados</h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                      {featuredProducts.map((product) => (
-                        <ProductCard key={product.id} product={product} />
-                      ))}
-                    </div>
-                  </section>
-                  <AiRecommendations />
-                </div>
+                <ClientContent featuredProducts={featuredProducts} />
               </TransitionProvider>
             </main>
             <Footer />
@@ -57,4 +45,8 @@ export default function RootLayout({
       </body>
     </html>
   );
+
 }
+
+// Componente client-side para usar usePathname
+// Este archivo es server component, así que el client component debe ir en un archivo aparte
