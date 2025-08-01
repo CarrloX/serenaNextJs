@@ -88,9 +88,13 @@ body {
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-border/0;
   }
   body {
     @apply bg-background text-foreground;
+  }
+  /* Add border only to elements that need it */
+  .border-default {
+    @apply border border-border;
   }
 }

@@ -1,3 +1,6 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
 import { CreditosLink } from "@/components/ui/creditos-link";
 
 function CreditosRedirectButton() {
@@ -5,7 +8,14 @@ function CreditosRedirectButton() {
 }
 
 export function Footer() {
+  const pathname = usePathname();
   const currentYear = new Date().getFullYear();
+  
+  // Don't render footer on the creditos page
+  if (pathname === '/creditos') {
+    return null;
+  }
+  
   return (
     <footer className="bg-card border-t mt-12">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
