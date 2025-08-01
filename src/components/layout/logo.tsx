@@ -1,7 +1,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
 
-export function Logo() {
+interface LogoProps {
+  showTitle?: boolean;
+}
+
+export function Logo({ showTitle = true }: LogoProps) {
   return (
     <Link href="/" className="flex items-center gap-2 text-xl font-headline font-semibold">
       <Image
@@ -11,7 +15,9 @@ export function Logo() {
         height={61}
         style={{ width: 32, height: 'auto' }}
       />
-      <span className="text-4xl" style={{ color: '#86728C' }}>Serena</span>
+      {showTitle && (
+        <span className="text-4xl" style={{ color: '#86728C' }}>Serena</span>
+      )}
     </Link>
   );
 }

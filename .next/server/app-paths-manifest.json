@@ -1,3 +1,7 @@
 {
-  "/_not-found/page": "app/_not-found/page.js"
+  "/_not-found/page": "app/_not-found/page.js",
+  "/creditos/page": "app/creditos/page.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/kit-builder/page": "app/kit-builder/page.js",
+  "/products/page": "app/products/page.js"
 }

@@ -531,6 +531,10 @@ body {
   top: auto;
 }
 
+.top-full {
+  top: 100%;
+}
+
 .z-0 {
   z-index: 0;
 }
@@ -814,6 +818,18 @@ body {
   max-height: 100vh;
 }
 
+.max-h-0 {
+  max-height: 0;
+}
+
+.max-h-12 {
+  max-height: 3rem;
+}
+
+.max-h-20 {
+  max-height: 5rem;
+}
+
 .min-h-0 {
   min-height: 0;
 }
@@ -828,6 +844,10 @@ body {
 
 .min-h-svh {
   min-height: 100svh;
+}
+
+.min-h-20 {
+  min-height: 5rem;
 }
 
 .w-0 {
@@ -958,6 +978,10 @@ body {
   min-width: var(--radix-select-trigger-width);
 }
 
+.min-w-\[120px\] {
+  min-width: 120px;
+}
+
 .max-w-2xl {
   max-width: 42rem;
 }
@@ -1041,6 +1065,16 @@ body {
 
 .translate-y-\[-50\%\] {
   --tw-translate-y: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.-translate-y-full {
+  --tw-translate-y: -100%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.translate-y-0 {
+  --tw-translate-y: 0px;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
@@ -1314,6 +1348,10 @@ body {
   border-top-width: 1px;
 }
 
+.border-b-2 {
+  border-bottom-width: 2px;
+}
+
 .border-dashed {
   border-style: dashed;
 }
@@ -1368,6 +1406,10 @@ body {
 
 .border-transparent {
   border-color: #0000;
+}
+
+.border-foreground\/10 {
+  border-color: hsl(var(--foreground) / .1);
 }
 
 .border-l-transparent {
@@ -1501,6 +1543,14 @@ body {
   background-color: #fffc;
 }
 
+.bg-accent\/50 {
+  background-color: hsl(var(--accent) / .5);
+}
+
+.bg-accent\/30 {
+  background-color: hsl(var(--accent) / .3);
+}
+
 .fill-current {
   fill: currentColor;
 }
@@ -1623,6 +1673,11 @@ body {
 .py-8 {
   padding-top: 2rem;
   padding-bottom: 2rem;
+}
+
+.py-0 {
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 .pb-3 {
@@ -3044,6 +3099,10 @@ body {
 
   .md\:h-full {
     height: 100%;
+  }
+
+  .md\:h-20 {
+    height: 5rem;
   }
 
   .md\:w-1\/2 {
