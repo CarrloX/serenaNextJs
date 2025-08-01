@@ -20,7 +20,7 @@ export function AiRecommendations() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         {recommendedProducts.length > 0
           ? recommendedProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard key={product.id} product={product} category={product.category} />
             ))
           : Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className="rounded-lg border bg-card text-card-foreground shadow-sm">

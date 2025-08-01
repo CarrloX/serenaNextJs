@@ -1,4 +1,5 @@
 
+"use client";
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { products } from '@/lib/products';
@@ -11,14 +12,11 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 
-export function generateStaticParams() {
-  return products.map((product) => ({
-    id: product.id,
-  }));
-}
 
 export default function ProductDetailPage({ params }: { params: { id: string } }) {
+  console.log('params.id:', params.id);
   const product = products.find(p => p.id === params.id);
+  console.log('producto encontrado:', product);
 
   if (!product) {
     notFound();
@@ -34,6 +32,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
           height={800}
           data-ai-hint={product.dataAiHint}
           className="object-cover w-full h-full"
+          priority
         />
       </div>
 

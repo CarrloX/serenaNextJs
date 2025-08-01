@@ -1,20 +1,28 @@
-
+"use client";
+import React, { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import type { Product } from '@/lib/products';
 import { Card, CardContent } from '@/components/ui/card';
 import { AddToCartButton } from './add-to-cart-button';
+import { ProductModal } from './product-modal';
 
 interface ProductCardProps {
   product: Product;
+  category: 'piel' | 'cabello';
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, category }: ProductCardProps) {
+  const [open, setOpen] = useState(false);
+  const handleOpen = () => {
+    setOpen(true);
+    console.log('Card clickeada:', product.id, product.name);
+  };
+
   return (
-    <Card className="group overflow-hidden rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300">
-      <Link href={`/products/${product.id}`} className="block">
+    <>
+      <Card className="group overflow-hidden rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300">
         <CardContent className="p-0">
-          <div className="aspect-square overflow-hidden">
+          <div className="aspect-square overflow-hidden cursor-pointer" onClick={handleOpen}>
             <Image
               src={product.image}
               alt={product.name}
@@ -29,10 +37,11 @@ export function ProductCard({ product }: ProductCardProps) {
             <p className="text-muted-foreground mt-1">${product.price.toFixed(2)}</p>
           </div>
         </CardContent>
-      </Link>
-      <div className="p-4 pt-0">
-        <AddToCartButton product={product} />
-      </div>
-    </Card>
+        <div className="p-4 pt-0">
+          <AddToCartButton product={product} />
+        </div>
+      </Card>
+      <ProductModal product={product} category={category} open={open} onClose={() => setOpen(false)} />
+    </>
   );
 }
