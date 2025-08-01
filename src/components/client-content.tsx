@@ -14,29 +14,29 @@ export default function ClientContent({ featuredProducts, children }: { featured
     return <KitBuilder />;
   }
   
-  // For all other routes, show their content
-  if (children) {
+  // Home page - show featured products and other sections
+  if (pathname === '/') {
     return (
       <div className="space-y-16 relative">
-        {children}
+        <BannerCarousel />
+        <InformativeCard />
+        <section>
+          <h2 className="text-3xl font-headline font-bold text-center mb-8">Productos Destacados</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {featuredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} category={product.category} />
+            ))}
+          </div>
+        </section>
         <ScrollToTopButton />
       </div>
     );
   }
   
-  // Default home page content
+  // For all other routes, show their content
   return (
     <div className="space-y-16 relative">
-      <BannerCarousel />
-      <InformativeCard />
-      <section>
-        <h2 className="text-3xl font-headline font-bold text-center mb-8">Productos Destacados</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {featuredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} category={product.category} />
-          ))}
-        </div>
-      </section>
+      {children}
       <ScrollToTopButton />
     </div>
   );

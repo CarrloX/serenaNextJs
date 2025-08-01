@@ -6,11 +6,7 @@ export function CreditosLink() {
   return (
     <Link 
       href="/creditos" 
-      className="inline underline hover:text-primary text-primary font-semibold ml-1"
-      onClick={(e) => {
-        e.preventDefault();
-        window.location.href = '/creditos';
-      }}
+      className="inline underline hover:text-primary text-primary font-semibold"
     >
       Créditos del equipo
     </Link>
