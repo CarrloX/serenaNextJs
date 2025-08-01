@@ -38,7 +38,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
 
       <div className="flex flex-col">
         <h1 className="text-4xl lg:text-5xl font-headline font-bold">{product.name}</h1>
-        <p className="text-3xl mt-2 text-primary-foreground font-semibold">${product.price.toFixed(2)}</p>
+        <p className="text-3xl mt-2 text-primary-foreground font-semibold">{new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(product.price)} <span className="text-base font-semibold">COP</span></p>
         
         <div className="mt-4 flex flex-wrap gap-2">
             <Badge variant="secondary">{product.category}</Badge>

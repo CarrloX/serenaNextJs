@@ -17,9 +17,9 @@ export function Cart() {
   return (
     <div className="flex flex-col h-full">
       <SheetHeader className="p-6">
-        <SheetTitle className="font-headline text-2xl">Tu Carrito ({cartCount})</SheetTitle>
+        <SheetTitle className="font-headline text-2xl">Tu carrito ({cartCount})</SheetTitle>
       </SheetHeader>
-      <Separator />
+        <Separator />
       {cartItems.length > 0 ? (
         <>
           <ScrollArea className="flex-grow">
@@ -39,7 +39,7 @@ export function Cart() {
                     <Link href={`/products/${item.id}`} className="font-semibold hover:underline text-base">
                       {item.name}
                     </Link>
-                    <p className="text-muted-foreground text-sm">${item.price.toFixed(2)}</p>
+                    <p className="text-muted-foreground text-sm">{new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(item.price)} <span className="text-xs font-semibold">COP</span></p>
                     <div className="flex items-center gap-2 mt-2">
                       <motion.button
                         aria-label="Disminuir cantidad"
@@ -82,22 +82,22 @@ export function Cart() {
             <div className="w-full space-y-4">
                 <div className="flex justify-between font-semibold text-lg">
                     <span>Subtotal</span>
-                    <span>${totalPrice.toFixed(2)}</span>
+                    <span>{new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(totalPrice)} <span className="text-xs font-semibold">COP</span></span>
                 </div>
-                <p className="text-sm text-muted-foreground">Envío e impuestos calculados al finalizar la compra.</p>
+                <p className="text-sm text-muted-foreground">El envío y los impuestos se calculan al finalizar la compra.</p>
                 <motion.button
                   className="w-full h-11 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 px-8 py-2"
                   onClick={() => {
                     const numeroWhatsapp = '573001234567'; // Cambia por el número deseado
                     const productos = cartItems.map(item => `• ${item.name} x${item.quantity}`).join('%0A');
-                    const mensaje = `¡Hola! Me gustaría realizar el siguiente pedido:%0A${productos}`;
+                    const mensaje = `¡Hola! Quiero realizar el siguiente pedido:%0A${productos}`;
                     const url = `https://wa.me/${573116772510}?text=${mensaje}`;
                     window.open(url, '_blank');
                   }}
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  Proceder al Pago
+                  Proceder al pago
                 </motion.button>
             </div>
           </SheetFooter>
@@ -106,9 +106,9 @@ export function Cart() {
         <div className="flex flex-col items-center justify-center h-full text-center p-6">
           <ShoppingCart className="h-20 w-20 text-muted-foreground/50" />
           <h3 className="font-headline text-xl mt-4">Tu carrito está vacío</h3>
-          <p className="text-muted-foreground mt-2">Añade algunos productos para empezar.</p>
+          <p className="text-muted-foreground mt-2">Agrega productos para empezar.</p>
           <Button asChild className="mt-6">
-            <Link href="/products">Continuar Comprando</Link>
+            <Link href="/products">Seguir comprando</Link>
           </Button>
         </div>
       )}

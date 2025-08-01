@@ -37,7 +37,7 @@ export function ProductModal({ product, category, open, onClose }: ProductModalP
         )}
         <h2 className="text-xl font-bold mb-2">{product.name}</h2>
         <p className="text-gray-700 mb-2">{product.description}</p>
-        <div className="text-lg font-semibold mb-4">${product.price.toFixed(2)}</div>
+        <div className="text-lg font-semibold mb-4">{new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(product.price)} <span className="text-xs font-semibold">COP</span></div>
         <button
           className="w-full bg-primary text-white py-2 rounded hover:bg-primary/90 transition"
           onClick={() => {

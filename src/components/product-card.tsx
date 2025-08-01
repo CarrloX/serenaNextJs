@@ -34,7 +34,7 @@ export function ProductCard({ product, category }: ProductCardProps) {
           </div>
           <div className="p-4 border-t">
             <h3 className="font-headline text-lg font-semibold truncate">{product.name}</h3>
-            <p className="text-muted-foreground mt-1">${product.price.toFixed(2)}</p>
+            <p className="text-muted-foreground mt-1">{new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(product.price)} <span className="text-xs font-semibold">COP</span></p>
           </div>
         </CardContent>
         <div className="p-4 pt-0">

@@ -46,15 +46,15 @@ export default function KitBuilder() {
               )}
               <div>
                 <div className="font-medium text-gray-800">{product.name}</div>
-                <div className="text-gray-500 text-sm">${product.price?.toFixed(2)}</div>
+                <div className="text-gray-500 text-sm">{new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(product.price ?? 0)} <span className="text-xs font-semibold">COP</span></div>
               </div>
             </li>
           ))}
         </ul>
         <div className="flex flex-col gap-2 text-right">
-          <div>Subtotal: <span className="font-semibold">${subtotal.toFixed(2)}</span></div>
-          <div>Descuento ({DISCOUNT_PERCENT}%): <span className="font-semibold text-green-600">-${discount.toFixed(2)}</span></div>
-          <div className="text-lg font-bold">Total del kit: <span className="text-primary">${total.toFixed(2)}</span></div>
+          <div>Subtotal: <span className="font-semibold">{new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(subtotal)} <span className="text-xs font-semibold">COP</span></span></div>
+          <div>Descuento ({DISCOUNT_PERCENT}%): <span className="font-semibold text-green-600">-{new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(discount)} <span className="text-xs font-semibold">COP</span></span></div>
+          <div className="text-lg font-bold">Total del kit: <span className="text-primary">{new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(total)} <span className="text-xs font-semibold">COP</span></span></div>
         </div>
         <button
           className="mt-6 w-full bg-primary text-white font-semibold py-2 px-4 rounded hover:bg-primary/90 transition"

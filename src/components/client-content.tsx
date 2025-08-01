@@ -1,18 +1,32 @@
 "use client";
 import { usePathname } from 'next/navigation';
 import KitBuilder from '@/app/kit-builder/page';
-import { AiRecommendations } from '@/components/ai/ai-recommendations';
+import ScrollToTopButton from '@/components/ScrollToTopButton';
 import { InformativeCard } from '@/components/informative-card';
 import { BannerCarousel } from '@/components/banner-carousel';
 import { ProductCard } from '@/components/product-card';
 
-export default function ClientContent({ featuredProducts }: { featuredProducts: any[] }) {
+export default function ClientContent({ featuredProducts, children }: { featuredProducts: any[], children?: React.ReactNode }) {
   const pathname = usePathname();
+  
+  // Special routes that have their own layout
   if (pathname === '/kit-builder') {
     return <KitBuilder />;
   }
+  
+  // For all other routes, show their content
+  if (children) {
+    return (
+      <div className="space-y-16 relative">
+        {children}
+        <ScrollToTopButton />
+      </div>
+    );
+  }
+  
+  // Default home page content
   return (
-    <div className="space-y-16">
+    <div className="space-y-16 relative">
       <BannerCarousel />
       <InformativeCard />
       <section>
@@ -23,7 +37,7 @@ export default function ClientContent({ featuredProducts }: { featuredProducts: 
           ))}
         </div>
       </section>
-      <AiRecommendations />
+      <ScrollToTopButton />
     </div>
   );
 }
