@@ -42,7 +42,7 @@ export function CartIcon() {
           <span className="sr-only">Abrir carrito</span>
         </Button>
       </SheetTrigger>
-      <SheetContent className="w-[400px] sm:w-[540px] p-0">
+      <SheetContent className="w-[400px] sm:w-[540px] p-0 [&>button:last-child]:hidden">
         <Cart />
       </SheetContent>
     </Sheet>

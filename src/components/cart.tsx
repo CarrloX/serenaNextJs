@@ -16,8 +16,15 @@ export function Cart() {
 
   return (
     <div className="flex flex-col h-full">
-      <SheetHeader className="p-6">
-        <SheetTitle className="font-headline text-2xl">Your Cart ({cartCount})</SheetTitle>
+      <SheetHeader className="px-6 pt-6 pb-4">
+        <div className="inline-flex items-center gap-2">
+          <SheetTitle className="font-headline text-2xl bg-gradient-to-r from-purple-100 to-pink-100 text-purple-800 px-6 py-2 rounded-full shadow-sm">
+            Tu carrito
+            <span className="ml-2 bg-white text-purple-700 rounded-full w-6 h-6 flex items-center justify-center text-sm font-medium">
+              {cartCount}
+            </span>
+          </SheetTitle>
+        </div>
       </SheetHeader>
       <Separator />
       {cartItems.length > 0 ? (

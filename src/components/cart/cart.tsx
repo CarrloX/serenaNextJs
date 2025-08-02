@@ -6,6 +6,7 @@ import { useCart } from '@/hooks/use-cart';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import * as SheetPrimitive from '@radix-ui/react-dialog';
 import { SheetHeader, SheetTitle, SheetFooter } from '@/components/ui/sheet';
 import { Separator } from '@/components/ui/separator';
 import { Minus, Plus, Trash2, ShoppingCart } from 'lucide-react';
@@ -16,10 +17,47 @@ export function Cart() {
 
   return (
     <div className="flex flex-col h-full">
-      <SheetHeader className="p-6">
-        <SheetTitle className="font-headline text-2xl">Tu carrito ({cartCount})</SheetTitle>
+      <SheetHeader className="px-6 pt-6 pb-2">
+        <div className="flex items-center justify-between">
+          <SheetTitle className="font-headline text-2xl bg-gradient-to-r from-pink-50 to-rose-50 text-pink-700 px-6 py-2 rounded-full shadow-sm flex items-center gap-2">
+            <span>Tu carrito</span>
+            <span className="bg-white text-pink-600 rounded-full w-6 h-6 flex items-center justify-center text-sm font-medium">
+              {cartCount}
+            </span>
+          </SheetTitle>
+          <SheetPrimitive.Close asChild>
+            <motion.button 
+              className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center shadow-lg"
+              aria-label="Cerrar carrito"
+              whileHover={{ 
+                scale: 1.1,
+                rotate: 90,
+                backgroundColor: 'hsl(var(--primary)/0.9)'
+              }}
+              whileTap={{ 
+                scale: 0.95,
+                rotate: 0,
+                backgroundColor: 'hsl(var(--primary)/0.8)'
+              }}
+              transition={{
+                type: 'spring',
+                stiffness: 400,
+                damping: 15
+              }}
+            >
+              <motion.span
+                initial={{ rotate: 0 }}
+                whileHover={{ rotate: 180 }}
+                transition={{ type: 'spring', stiffness: 500 }}
+              >
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-5 h-5">
+                  <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </motion.span>
+            </motion.button>
+          </SheetPrimitive.Close>
+        </div>
       </SheetHeader>
-        <Separator />
       {cartItems.length > 0 ? (
         <>
           <ScrollArea className="flex-grow">

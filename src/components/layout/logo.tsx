@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useState } from 'react';
 import styles from './logo.module.css';
 
 interface LogoProps {
@@ -7,6 +9,13 @@ interface LogoProps {
 }
 
 export function Logo({ showTitle = true }: LogoProps) {
+  const [isMounted, setIsMounted] = useState(false);
+  
+  useEffect(() => {
+    // This ensures the animation only runs on the client side
+    setIsMounted(true);
+  }, []);
+
   return (
     <Link href="/" className={styles.logoLink}>
       <Image
@@ -16,9 +25,32 @@ export function Logo({ showTitle = true }: LogoProps) {
         height={61}
         className={styles.logoImage}
       />
-      <span className={`${styles.logoText} ${showTitle ? '' : styles.hidden}`}>
-        Serena
-      </span>
+      <AnimatePresence>
+        {showTitle && isMounted && (
+          <motion.span 
+            className={styles.logoText}
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ 
+              opacity: 1, 
+              x: 0,
+              transition: { 
+                duration: 0.5,
+                ease: [0.2, 0.8, 0.2, 1]
+              }
+            }}
+            exit={{ 
+              opacity: 0, 
+              x: -10,
+              transition: { 
+                duration: 0.3,
+                ease: [0.2, 0.8, 0.2, 1]
+              }
+            }}
+          >
+            Serena
+          </motion.span>
+        )}
+      </AnimatePresence>
     </Link>
   );
 }
