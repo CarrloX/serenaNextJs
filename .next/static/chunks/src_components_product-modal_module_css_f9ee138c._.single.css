@@ -1,0 +1,63 @@
+/* [project]/src/components/product-modal.module.css [app-client] (css) */
+.product-modal-module__puVCOW__modalOverlay {
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+  background-color: #000000b3;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  display: flex;
+  position: fixed;
+  inset: 0;
+}
+
+.product-modal-module__puVCOW__modalContent {
+  scrollbar-width: thin;
+  scrollbar-color: #9ca3af #f3f4f6;
+  scrollbar-face-color: #9ca3af;
+  scrollbar-track-color: #f3f4f6;
+  background-color: #fff;
+  border-radius: 1rem;
+  width: 100%;
+  max-width: 64rem;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px -12px #00000040;
+}
+
+.product-modal-module__puVCOW__modalContent::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.product-modal-module__puVCOW__modalContent::-webkit-scrollbar-track {
+  background: #f3f4f6;
+  border-radius: 4px;
+}
+
+.product-modal-module__puVCOW__modalContent::-webkit-scrollbar-thumb {
+  background-color: #9ca3af;
+  border-radius: 4px;
+}
+
+.product-modal-module__puVCOW__modalContent::-webkit-scrollbar {
+  width: 8px;
+}
+
+.product-modal-module__puVCOW__modalContent::-webkit-scrollbar-track {
+  background: #f3f4f6;
+  border-radius: 4px;
+}
+
+.product-modal-module__puVCOW__modalContent::-webkit-scrollbar-thumb {
+  background-color: #9ca3af;
+  border-radius: 4px;
+}
+
+@supports (scrollbar-color: #9ca3af #f3f4f6) {
+  .product-modal-module__puVCOW__modalContent {
+    scrollbar-color: #9ca3af #f3f4f6;
+  }
+}
+
+/*# sourceMappingURL=src_components_product-modal_module_css_f9ee138c._.single.css.map*/

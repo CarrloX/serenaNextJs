@@ -6,6 +6,7 @@ import { Navigation } from './navigation';
 import { MobileNavigation } from './mobile-navigation';
 import { CartIcon } from '@/components/cart/cart-icon';
 import { SearchBar } from '@/components/search/search-bar';
+import styles from './header.module.css';
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -30,18 +31,20 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 p-2 md:p-4">
+    <header className={styles.headerContainer}>
       <div className="container mx-auto">
-        <div className="bg-background/90 backdrop-blur-sm rounded-xl border-2 shadow-lg overflow-hidden" style={{ borderColor: '#CEAB44' }}>
+        <div className={styles.navbarContainer}>
           <div className="relative">
             {/* Main Navbar Content - Fixed height container */}
-            <div className="flex items-center justify-between h-16 md:h-20 px-4 sm:px-6 lg:px-8">
+            <div className={styles.navbarContent}>
               {/* Logo and Mobile Navigation (shared space) */}
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-4 relative">
                 <Logo showTitle={!isScrolled} />
                 
                 {/* Mobile Navigation - Inline with logo when scrolled */}
-                <div className={`md:hidden transition-all duration-300 ${isScrolled ? 'opacity-100' : 'opacity-0 w-0 overflow-hidden'}`}>
+                <div 
+                  className={`md:hidden ${styles.mobileNavContainer} ${isScrolled ? styles.visible : ''}`}
+                >
                   <MobileNavigation isScrolled={isScrolled} />
                 </div>
               </div>

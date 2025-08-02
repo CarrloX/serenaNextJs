@@ -1,0 +1,63 @@
+/* [project]/src/components/layout/header.module.css [app-client] (css) */
+.header-module__9iNmeq__headerContainer {
+  z-index: 40;
+  padding: .5rem;
+  position: sticky;
+  top: 0;
+}
+
+.header-module__9iNmeq__navbarContainer {
+  background-color: hsl(var(--background) / .9);
+  backdrop-filter: blur(4px);
+  border: 2px solid #ceab44;
+  border-radius: .75rem;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a;
+}
+
+.header-module__9iNmeq__navbarContent {
+  justify-content: space-between;
+  align-items: center;
+  height: 4rem;
+  padding: 0 1rem;
+  display: flex;
+}
+
+.header-module__9iNmeq__mobileNavContainer {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease-in-out, transform .3s ease-in-out;
+  position: absolute;
+  transform: translateX(-10px);
+}
+
+.header-module__9iNmeq__mobileNavContainer.header-module__9iNmeq__visible {
+  opacity: 1;
+  pointer-events: auto;
+  position: relative;
+  transform: translateX(0);
+}
+
+@media (width >= 640px) {
+  .header-module__9iNmeq__headerContainer {
+    padding: 1rem;
+  }
+}
+
+@media (width >= 768px) {
+  .header-module__9iNmeq__navbarContent {
+    height: 5rem;
+    padding: 0 1.5rem;
+  }
+}
+
+@media (width >= 1024px) {
+  .header-module__9iNmeq__navbarContent {
+    padding: 0 2rem;
+  }
+}
+
+/*# sourceMappingURL=src_components_layout_header_module_css_f9ee138c._.single.css.map*/

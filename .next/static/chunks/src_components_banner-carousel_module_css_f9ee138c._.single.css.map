@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/src/components/banner-carousel.module.css"],"sourcesContent":[".bannerContainer {\n  touch-action: manipulation;\n  position: relative;\n  width: 100%;\n  aspect-ratio: 1/1;\n  max-width: 100%;\n  margin-left: auto;\n  margin-right: auto;\n  border-radius: 0.5rem;\n  overflow: hidden;\n  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);\n  background-color: hsl(var(--card));\n}\n\n/* Responsive max-widths */\n@media (min-width: 640px) {\n  .bannerContainer {\n    max-width: 24rem; /* sm:max-w-xs */\n  }\n}\n\n@media (min-width: 768px) {\n  .bannerContainer {\n    max-width: 28rem; /* md:max-w-md */\n  }\n}\n\n@media (min-width: 1024px) {\n  .bannerContainer {\n    max-width: 32rem; /* lg:max-w-lg */\n  }\n}\n\n@media (min-width: 1280px) {\n  .bannerContainer {\n    max-width: 36rem; /* xl:max-w-xl */\n  }\n}\n"],"names":[],"mappings":"AAAA;;;;;;;;;;;;;;AAeA;EACE;;;;;AAKF;EACE;;;;;AAKF;EACE;;;;;AAKF;EACE"}}]
+}

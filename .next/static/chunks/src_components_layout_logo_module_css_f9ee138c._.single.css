@@ -1,0 +1,31 @@
+/* [project]/src/components/layout/logo.module.css [app-client] (css) */
+.logo-module__-QwipG__logoLink {
+  font-size: 1.25rem;
+  font-family: var(--font-headline);
+  align-items: center;
+  gap: .5rem;
+  font-weight: 600;
+  display: flex;
+}
+
+.logo-module__-QwipG__logoImage {
+  width: 32px;
+  height: auto;
+}
+
+.logo-module__-QwipG__logoText {
+  color: #86728c;
+  opacity: 1;
+  pointer-events: auto;
+  font-size: 2.25rem;
+  transition: opacity .3s ease-in-out;
+  position: relative;
+}
+
+.logo-module__-QwipG__logoText.logo-module__-QwipG__hidden {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+/*# sourceMappingURL=src_components_layout_logo_module_css_f9ee138c._.single.css.map*/

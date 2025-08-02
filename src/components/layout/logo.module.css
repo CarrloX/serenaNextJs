@@ -1,0 +1,28 @@
+.logoLink {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-family: var(--font-headline);
+  font-weight: 600;
+}
+
+.logoImage {
+  width: 32px;
+  height: auto;
+}
+
+.logoText {
+  font-size: 2.25rem;
+  color: #86728C;
+  transition: opacity 300ms ease-in-out;
+  opacity: 1;
+  position: relative;
+  pointer-events: auto;
+}
+
+.logoText.hidden {
+  opacity: 0;
+  position: absolute;
+  pointer-events: none;
+}

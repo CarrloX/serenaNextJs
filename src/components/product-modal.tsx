@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from "react";
 import { useCart } from "@/hooks/use-cart";
 import Image from "next/image";
 import { X, ShoppingCart, Heart, Share2, ChevronLeft, ChevronRight } from "lucide-react";
+import styles from "./product-modal.module.css";
 
 export interface ProductModalProps {
   product: {
@@ -87,18 +88,14 @@ export function ProductModal({ product, category, open, onClose }: ProductModalP
 
   return (
     <div 
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+      className={styles.modalOverlay}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
     >
       <div 
         ref={modalRef}
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto"
-        style={{
-          scrollbarWidth: 'thin',
-          scrollbarColor: '#9ca3af #f3f4f6',
-        }}
+        className={styles.modalContent}
       >
         {/* Close Button */}
         <button

@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { motion, AnimatePresence, PanInfo } from "framer-motion";
+import styles from "./banner-carousel.module.css";
 
 // Banner data
 const banners = [
@@ -75,10 +76,7 @@ export function BannerCarousel() {
   }
 
   return (
-    <div 
-      className="relative w-full aspect-square max-w-full sm:max-w-xs md:max-w-md lg:max-w-lg xl:max-w-xl mx-auto rounded-lg overflow-hidden shadow-lg bg-card"
-      style={{ touchAction: 'manipulation' }}
-    >
+    <div className={styles.bannerContainer}>
       <AnimatePresence mode="wait" custom={direction}>
         <motion.div
           key={current}

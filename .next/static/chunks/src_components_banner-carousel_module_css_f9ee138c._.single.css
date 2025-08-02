@@ -1,0 +1,40 @@
+/* [project]/src/components/banner-carousel.module.css [app-client] (css) */
+.banner-carousel-module__K02j0W__bannerContainer {
+  touch-action: manipulation;
+  aspect-ratio: 1;
+  background-color: hsl(var(--card));
+  border-radius: .5rem;
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a;
+}
+
+@media (width >= 640px) {
+  .banner-carousel-module__K02j0W__bannerContainer {
+    max-width: 24rem;
+  }
+}
+
+@media (width >= 768px) {
+  .banner-carousel-module__K02j0W__bannerContainer {
+    max-width: 28rem;
+  }
+}
+
+@media (width >= 1024px) {
+  .banner-carousel-module__K02j0W__bannerContainer {
+    max-width: 32rem;
+  }
+}
+
+@media (width >= 1280px) {
+  .banner-carousel-module__K02j0W__bannerContainer {
+    max-width: 36rem;
+  }
+}
+
+/*# sourceMappingURL=src_components_banner-carousel_module_css_f9ee138c._.single.css.map*/

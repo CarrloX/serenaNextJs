@@ -20,8 +20,9 @@ export function MobileNavigation({ isScrolled }: { isScrolled: boolean }) {
             key={link.href}
             href={link.href}
             className={cn(
-              'py-1 px-3 rounded-md hover:bg-accent hover:text-accent-foreground transition-colors whitespace-nowrap',
-              pathname === link.href && 'text-primary font-bold bg-accent/30'
+              'py-1 px-3 rounded-md hover:bg-accent hover:text-accent-foreground transition-all duration-300 whitespace-nowrap',
+              pathname === link.href && 'text-primary font-bold bg-accent/30',
+              'transform hover:scale-105 transition-transform duration-200'
             )}
           >
             {link.label}
