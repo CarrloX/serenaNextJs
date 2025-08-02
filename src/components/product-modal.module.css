@@ -40,12 +40,8 @@
   }
   
   /* Standard properties (Firefox) */
-  scrollbar-width: thin;
-  scrollbar-color: #9ca3af #f3f4f6;
-  
-  /* Fallback for older browsers */
-  scrollbar-face-color: #9ca3af;
-  scrollbar-track-color: #f3f4f6;
+  scrollbar-width: thin; /* Will be ignored by non-supporting browsers */
+  scrollbar-color: #9ca3af #f3f4f6; /* Will be ignored by non-supporting browsers */
 }
 
 /* Custom scrollbar for WebKit browsers */
@@ -63,9 +59,22 @@
   border-radius: 4px;
 }
 
-/* Firefox scrollbar */
+/* Standard scrollbar for Firefox */
 @supports (scrollbar-color: #9ca3af #f3f4f6) {
   .modalContent {
+    scrollbar-width: thin;
     scrollbar-color: #9ca3af #f3f4f6;
+  }
+}
+
+/* Hide scrollbar for non-WebKit browsers that don't support standard properties */
+@supports not (scrollbar-color: #9ca3af #f3f4f6) {
+  .modalContent {
+    scrollbar-width: none; /* Hide scrollbar for non-supporting browsers */
+    -ms-overflow-style: none; /* IE and Edge */
+  }
+  
+  .modalContent::-webkit-scrollbar {
+    display: none; /* Hide scrollbar for WebKit browsers if standard not supported */
   }
 }

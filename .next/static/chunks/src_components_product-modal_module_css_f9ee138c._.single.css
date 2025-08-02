@@ -14,8 +14,6 @@
 .product-modal-module__puVCOW__modalContent {
   scrollbar-width: thin;
   scrollbar-color: #9ca3af #f3f4f6;
-  scrollbar-face-color: #9ca3af;
-  scrollbar-track-color: #f3f4f6;
   background-color: #fff;
   border-radius: 1rem;
   width: 100%;
@@ -56,7 +54,19 @@
 
 @supports (scrollbar-color: #9ca3af #f3f4f6) {
   .product-modal-module__puVCOW__modalContent {
+    scrollbar-width: thin;
     scrollbar-color: #9ca3af #f3f4f6;
+  }
+}
+
+@supports not (scrollbar-color: #9ca3af #f3f4f6) {
+  .product-modal-module__puVCOW__modalContent {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .product-modal-module__puVCOW__modalContent::-webkit-scrollbar {
+    display: none;
   }
 }
 
