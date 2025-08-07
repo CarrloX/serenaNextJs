@@ -29,7 +29,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
       </head>
-      <body className="font-body antialiased bg-background text-foreground">
+      <body className="font-body antialiased">
         <CartProvider>
           <div className="flex flex-col min-h-screen">
             <Navbar />
@@ -47,8 +47,4 @@ export default function RootLayout({
       </body>
     </html>
   );
-
 }
-
-// Componente client-side para usar usePathname
-// Este archivo es server component, así que el client component debe ir en un archivo aparte
