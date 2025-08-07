@@ -13,15 +13,16 @@
 }
 
 .logoText {
-  font-size: 2.25rem;
+  font-size: 2.75rem; /* Aumentado de 2.25rem a 2.75rem */
   color: #86728C;
-  transition: opacity 300ms ease-in-out;
+  transition: opacity 300ms ease-in-out, font-size 300ms ease-in-out;
   opacity: 1;
   position: relative;
   pointer-events: auto;
   font-family: 'SerenaFont', sans-serif;
   font-weight: normal;
   letter-spacing: 0.5px;
+  line-height: 1.1; /* Ajustado para mejor espaciado vertical */
 }
 
 .logoText.hidden {
