@@ -29,6 +29,7 @@
 .header-module__9iNmeq__mobileNavContainer {
   opacity: 0;
   pointer-events: none;
+  width: 100%;
   transition: opacity .3s ease-in-out, transform .3s ease-in-out;
   position: absolute;
   transform: translateX(-10px);

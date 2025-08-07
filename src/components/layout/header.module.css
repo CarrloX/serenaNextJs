@@ -33,6 +33,7 @@
   transform: translateX(-10px);
   position: absolute;
   pointer-events: none;
+  width: 100%;
 }
 
 .mobileNavContainer.visible {

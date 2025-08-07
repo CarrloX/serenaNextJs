@@ -8,13 +8,28 @@ interface LogoProps {
   showTitle?: boolean;
 }
 
-export function Logo({ showTitle = true }: LogoProps) {
+export function Logo({ showTitle = false }: LogoProps) {
   const [isMounted, setIsMounted] = useState(false);
   
   useEffect(() => {
     // This ensures the animation only runs on the client side
     setIsMounted(true);
   }, []);
+
+  // Solo renderizar el título si showTitle es true
+  if (!showTitle) {
+    return (
+      <Link href="/" className={styles.logoLink}>
+        <Image
+          src="/logo/logo.svg"
+          alt="Logo Serena"
+          width={32}
+          height={61}
+          className={styles.logoImage}
+        />
+      </Link>
+    );
+  }
 
   return (
     <Link href="/" className={styles.logoLink}>
@@ -26,7 +41,7 @@ export function Logo({ showTitle = true }: LogoProps) {
         className={styles.logoImage}
       />
       <AnimatePresence>
-        {showTitle && isMounted && (
+        {isMounted && (
           <motion.span 
             className={styles.logoText}
             initial={{ opacity: 0, x: -10 }}
