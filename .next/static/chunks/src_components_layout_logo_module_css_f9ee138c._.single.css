@@ -17,7 +17,10 @@
   color: #86728c;
   opacity: 1;
   pointer-events: auto;
+  letter-spacing: .5px;
+  font-family: SerenaFont, sans-serif;
   font-size: 2.25rem;
+  font-weight: normal;
   transition: opacity .3s ease-in-out;
   position: relative;
 }

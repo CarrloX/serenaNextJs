@@ -2,6 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'SerenaFont';
+  src: url('/fonts/ZTOtez-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.serena-font {
+  font-family: 'SerenaFont', sans-serif;
+}
+
 body {
   font-family: 'Alegreya', serif;
   background-color: #F3EEF3;

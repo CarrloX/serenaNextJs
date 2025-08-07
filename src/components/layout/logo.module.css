@@ -19,6 +19,9 @@
   opacity: 1;
   position: relative;
   pointer-events: auto;
+  font-family: 'SerenaFont', sans-serif;
+  font-weight: normal;
+  letter-spacing: 0.5px;
 }
 
 .logoText.hidden {

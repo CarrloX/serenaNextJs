@@ -2209,6 +2209,18 @@ body {
   animation-timing-function: linear;
 }
 
+@font-face {
+  font-family: SerenaFont;
+  src: url("/fonts/ZTOtez-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.serena-font {
+  font-family: SerenaFont, sans-serif;
+}
+
 body {
   background-color: #f3eef3;
   font-family: Alegreya, serif;
